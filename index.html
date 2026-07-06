@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AvenirSup - Guide d'Orientation Post-Bac & Spécialisation ISCAE</title>
+  <!-- Meta SEO -->
+  <meta name="description" content="Guide d'orientation complet pour préparer vos études supérieures au Maroc et à l'étranger. Simulateur de moyenne, comparatif public/privé, et plan de préparation pour intégrer l'ISCAE.">
+  <meta name="keywords" content="orientation, baccalauréat, maroc, etudes superieures, ISCAE, commerce, ingenieur, medecine, simulateur admission">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Arabic Font -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap">
+  
+  <!-- Fiche de style personnalisée -->
+  <link rel="stylesheet" href="style.css">
+  <script src="i18n.js"></script>
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- En-tête Mobile (visible uniquement sur tablettes/mobiles) -->
+    <header class="mobile-header glass">
+      <div class="brand">
+        <span class="brand-icon">🎓</span>
+        <span class="brand-name">AvenirSup</span>
+      </div>
+      <button class="menu-toggle-btn" id="menuToggleBtn">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </header>
+
+    <!-- Navigation Latérale (Sidebar) -->
+    <aside class="sidebar glass" id="sidebar">
+      <div class="brand">
+        <span class="brand-icon">🎓</span>
+        <span class="brand-name">AvenirSup</span>
+      </div>
+      
+      <!-- Sélecteur de Langue -->
+      <div class="lang-switcher" id="langSwitcher">
+        <button class="lang-btn active" data-lang="fr" title="Français">🇫🇷 FR</button>
+        <button class="lang-btn" data-lang="en" title="English">🇬🇧 EN</button>
+        <button class="lang-btn" data-lang="ar" title="العربية">🇲🇦 AR</button>
+      </div>
+
+      <nav>
+        <ul class="nav-links">
+          <li class="nav-item">
+            <button class="nav-btn active" data-target="dashboard" data-i18n="nav_dashboard">
+              <i class="fa-solid fa-chart-pie"></i>
+              <span data-i18n="nav_dashboard">Tableau de bord</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-btn" data-target="explorer" data-i18n="nav_explorer">
+              <i class="fa-solid fa-compass"></i>
+              <span data-i18n="nav_explorer">Explorer les Écoles</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-btn" data-target="simulator" data-i18n="nav_simulator">
+              <i class="fa-solid fa-calculator"></i>
+              <span data-i18n="nav_simulator">Simulateur d'admission</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-btn" data-target="comparator" data-i18n="nav_comparator">
+              <i class="fa-solid fa-scale-balanced"></i>
+              <span data-i18n="nav_comparator">Public vs Privé</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-btn target-iscae" data-target="iscae-planner" data-i18n="nav_iscae">
+              <i class="fa-solid fa-award"></i>
+              <span data-i18n="nav_iscae">Objectif ISCAE</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <p data-i18n="footer_text1">&copy; 2026 AvenirSup Portal</p>
+        <p data-i18n="footer_text2">Conseils pour bacheliers d'excellence</p>
+      </div>
+    </aside>
+
+    <!-- Zone de contenu principal -->
+    <main class="main-content">
+      
+      <!-- ==================== ONGLETS: TABLEAU DE BORD ==================== -->
+      <section class="page-section active" id="dashboard">
+        <div class="page-header">
+          <div class="title-area">
+            <h1>Tableau de bord</h1>
+            <p>Planifiez vos études post-baccalauréat au Maroc et à l'international</p>
+          </div>
+          <div class="header-accent">
+            <i class="fa-solid fa-star"></i> Focus : Économie & Gestion
+          </div>
+        </div>
+        
+        <!-- Cartes de statistiques rapides -->
+        <div class="stats-grid">
+          <div class="stat-card glass teal">
+            <div class="stat-icon"><i class="fa-solid fa-university"></i></div>
+            <div class="stat-info">
+              <h3>Établissements répertoriés</h3>
+              <p id="stat-schools-count">--</p>
+            </div>
+          </div>
+          <div class="stat-card glass gold">
+            <div class="stat-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="stat-info">
+              <h3>Objectif Cible</h3>
+              <p>ISCAE Casablanca</p>
+            </div>
+          </div>
+          <div class="stat-card glass teal">
+            <div class="stat-icon"><i class="fa-solid fa-chart-line"></i></div>
+            <div class="stat-info">
+              <h3>Seuil Moyen Élite</h3>
+              <p>16.5 / 20</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-layout">
+          <!-- Spécialités d'études -->
+          <div class="dash-panel glass">
+            <h2><i class="fa-solid fa-list-check"></i> Spécialités principales après le bac</h2>
+            <div class="specialty-list" id="specialtiesContainer">
+              <!-- Injecté dynamiquement par JS -->
+            </div>
+          </div>
+
+          <!-- Raccourcis et guides rapides -->
+          <div class="dash-sidebar">
+            <div class="iscae-shortcut-card">
+              <div>
+                <span class="iscae-shortcut-badge">Recommandé</span>
+                <h3 class="iscae-shortcut-title">Cap sur l'ISCAE</h3>
+                <p class="iscae-shortcut-desc">Découvre les conditions d'admissibilité de la première grande école de commerce du Maroc et commence ta préparation.</p>
+              </div>
+              <button class="iscae-shortcut-btn" id="toIscaePlannerBtn">
+                Voir le plan d'action <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+
+            <div class="quick-guide-panel glass" style="margin-top: 1.5rem;">
+              <h3 style="font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: 1rem;">Guide Rapide d'Inscription</h3>
+              <ul class="quick-guide-list">
+                <li class="quick-guide-step">
+                  <span class="step-num">1</span>
+                  <div><strong>Obtention du Bac</strong> : avec mention de préférence pour débloquer les seuils.</div>
+                </li>
+                <li class="quick-guide-step">
+                  <span class="step-num">2</span>
+                  <div><strong>Choix de la filière</strong> : cibler les spécialités en accord avec votre profil.</div>
+                </li>
+                <li class="quick-guide-step">
+                  <span class="step-num">3</span>
+                  <div><strong>Pré-inscription</strong> : en ligne entre Avril et Juin selon les écoles.</div>
+                </li>
+                <li class="quick-guide-step">
+                  <span class="step-num">4</span>
+                  <div><strong>Concours ou Dossier</strong> : préparer activement les épreuves écrites et orales.</div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ONGLETS: EXPLORATEUR D'ÉCOLES ==================== -->
+      <section class="page-section" id="explorer">
+        <div class="page-header">
+          <div class="title-area">
+            <h1>Explorateur des Établissements</h1>
+            <p>Recherchez et filtrez les meilleures écoles et universités</p>
+          </div>
+        </div>
+
+        <!-- Filtres de recherche -->
+        <div class="filter-bar glass">
+          <div class="search-wrapper">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Rechercher une école, ville, spécialité..." class="search-input" id="schoolSearchInput">
+          </div>
+          
+          <select class="filter-select" id="filterCountry">
+            <option value="all">Tous les Pays</option>
+            <option value="Maroc">Maroc</option>
+            <option value="États-Unis">États-Unis</option>
+            <option value="Royaume-Uni">Royaume-Uni</option>
+            <option value="France">France</option>
+            <option value="Suisse">Suisse</option>
+          </select>
+          
+          <select class="filter-select" id="filterSector">
+            <option value="all">Tous les Secteurs</option>
+            <option value="public">Public (Frais faibles)</option>
+            <option value="prive">Privé / Fondation</option>
+          </select>
+
+          <select class="filter-select" id="filterRating">
+            <option value="all">Tous les Niveaux</option>
+            <option value="excellent">🌟 Excellentes</option>
+            <option value="tres_bonne">⭐ Très Bonnes</option>
+            <option value="bonne">👍 Bonnes</option>
+          </select>
+        </div>
+
+        <!-- Grille d'écoles -->
+        <div class="school-grid" id="schoolGrid">
+          <!-- Injecté par JS -->
+        </div>
+      </section>
+
+      <!-- ==================== ONGLETS: SIMULATEUR D'ADMISSIBILITY ==================== -->
+      <section class="page-section" id="simulator">
+        <div class="page-header">
+          <div class="title-area">
+            <h1>Simulateur d'Admissibilité</h1>
+            <p>Découvrez vos chances d'intégration selon votre moyenne du Baccalauréat</p>
+          </div>
+        </div>
+
+        <div class="simulator-layout">
+          <!-- Formulaire de saisie -->
+          <div class="simulator-form-panel glass">
+            <h2 style="font-family: var(--font-heading); font-size: 1.3rem; margin-bottom: 1.5rem;">Entrez vos données scolaires</h2>
+            
+            <div class="form-group">
+              <label for="bacType">Filière du Baccalauréat</label>
+              <select class="filter-select" id="bacType" style="width: 100%; background: rgba(15, 23, 42, 0.6);">
+                <option value="sciences_eco">Sciences Économiques & Gestion (Recommandé)</option>
+                <option value="sciences_maths">Sciences Mathématiques (A ou B)</option>
+                <option value="physique_chimie">Physique - Chimie / SVT</option>
+                <option value="lettres_sciences_humaines">Lettres & Sciences Humaines</option>
+                <option value="autre">Autre filière</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="bacGrade">Note moyenne générale estimée/obtenue</label>
+              <div class="input-with-suffix">
+                <input type="number" id="bacGrade" min="10" max="20" step="0.01" placeholder="Ex: 16.50" required>
+                <span class="input-suffix">/ 20</span>
+              </div>
+              <p style="font-size: 0.75rem; color: var(--color-text-muted); margin-top: 0.5rem; line-height: 1.3;">
+                La note doit être comprise entre 10 et 20. Les seuils de sélection sont indicatifs et basés sur l'historique des dernières années.
+              </p>
+            </div>
+
+            <button class="simulate-btn" id="simulateBtn">Calculer mon Admissibilité</button>
+          </div>
+
+          <!-- Section Résultats -->
+          <div class="simulator-result-panel" id="simulatorResultPanel">
+            <!-- État initial vide (remplacé en JS lors de la simulation) -->
+            <div class="simulator-placeholder glass">
+              <i class="fa-solid fa-chart-line"></i>
+              <h3>Prêt pour la simulation ?</h3>
+              <p>Remplissez le formulaire et cliquez sur simuler pour voir les écoles qui s'ouvrent à vous.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ONGLETS: COMPARATEUR PUBLIC / PRIVÉ ==================== -->
+      <section class="page-section" id="comparator">
+        <div class="page-header">
+          <div class="title-area">
+            <h1>Public vs Privé</h1>
+            <p>Comprendre les différences de fonctionnement du système d'enseignement supérieur</p>
+          </div>
+        </div>
+
+        <div class="comparison-layout" id="comparisonLayout">
+          <!-- Injecté dynamiquement par JS -->
+        </div>
+
+        <div class="dash-panel glass">
+          <h2 style="font-family: var(--font-heading); font-size: 1.3rem; margin-bottom: 1rem;"><i class="fa-solid fa-table-list"></i> Résumé Comparatif Direct</h2>
+          <div class="comparison-table-wrapper">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Critères clés</th>
+                  <th style="color: var(--color-teal-light);">Enseignement Public</th>
+                  <th style="color: var(--color-gold-light);">Enseignement Privé</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Coût financier</strong></td>
+                  <td>Frais quasi nuls (inscription symbolique ~200-1000 DH/an)</td>
+                  <td>Frais d'études importants (50 000 à 130 000 DH/an)</td>
+                </tr>
+                <tr>
+                  <td><strong>Sélection / Admission</strong></td>
+                  <td>Très compétitive, seuils stricts au Bac et concours nationaux difficiles</td>
+                  <td>Dossier, tests d'aptitude de l'école et entretiens de motivation</td>
+                </tr>
+                <tr>
+                  <td><strong>Reconnaissance de l'État</strong></td>
+                  <td>Garantie et automatique pour tous les diplômes publics</td>
+                  <td>Partielle : s'assurer du label "reconnu par l'État" (Équivalence)</td>
+                </tr>
+                <tr>
+                  <td><strong>Infrastructures & Matériel</strong></td>
+                  <td>Variables. Excellentes en grandes écoles, surchargées en facultés</td>
+                  <td>Généralement de haut standing, laboratoires modernes et campus récents</td>
+                </tr>
+                <tr>
+                  <td><strong>Relations Entreprises</strong></td>
+                  <td>Excellentes pour les Grandes Écoles nationales</td>
+                  <td>Partenariats solides et stages facilités via réseaux corporatifs</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ONGLETS: TARGET ISCAE PLANNER ==================== -->
+      <section class="page-section" id="iscae-planner">
+        <div class="page-header">
+          <div class="title-area">
+            <h1>Objectif ISCAE</h1>
+            <p>Votre plan d'action personnalisé vers l'élite des études de commerce au Maroc</p>
+          </div>
+        </div>
+
+        <!-- Banner d'introduction -->
+        <div class="iscae-intro-card glass">
+          <div class="iscae-badge-lg">🏆</div>
+          <div class="iscae-intro-text">
+            <h2>Institut Supérieur de Commerce et d'Administration des Entreprises</h2>
+            <p id="iscae-intro-paragraph">--</p>
+          </div>
+        </div>
+
+        <div class="planner-grid">
+          <!-- Voies d'accès, matières et préparation -->
+          <div class="planner-main-panel">
+            
+            <!-- Timeline des Voies -->
+            <div class="timeline-panel glass">
+              <h3><i class="fa-solid fa-route"></i> Choix de votre voie d'accès</h3>
+              
+              <div class="route-tabs" id="routeTabs">
+                <!-- Boutons générés en JS -->
+              </div>
+
+              <div class="timeline-list" id="timelineList">
+                <!-- Étapes générées en JS -->
+              </div>
+            </div>
+
+            <!-- Matières du concours et Conseils -->
+            <div class="subjects-panel glass">
+              <h3><i class="fa-solid fa-book-open"></i> Épreuves du Concours & Conseils de Réussite</h3>
+              <div class="subjects-list" id="subjectsList">
+                <!-- Injecté par JS -->
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Checklist de préparation interactive -->
+          <div class="planner-sidebar">
+            <div class="checklist-panel glass">
+              <h3><i class="fa-solid fa-list-check"></i> Checklist de Préparation</h3>
+              <p style="font-size: 0.8rem; color: var(--color-text-muted);">Suivez votre état d'avancement pour le concours.</p>
+              
+              <div class="checklist-progress-bar">
+                <div class="checklist-progress-fill" id="checklistProgressFill"></div>
+              </div>
+
+              <div class="checklist-items" id="checklistItems">
+                <!-- Checkboxes injectées par JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Structure de la Modale Détails École (gérée par JS) -->
+  <div class="modal-overlay" id="schoolModalOverlay">
+    <div class="modal-container glass" id="schoolModalContainer">
+      <button class="modal-close" id="modalCloseBtn"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-body" id="modalBodyContent">
+        <!-- Rempli dynamiquement -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts JavaScript -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <!-- Note: i18n.js is loaded in <head> before app.js -->
+</body>
+</html>
